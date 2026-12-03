@@ -17,6 +17,33 @@
     });
   }
 
+  if (header && document.body.classList.contains('page-home')) {
+    var onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  var reveals = document.querySelectorAll('.reveal');
+  if (reveals.length) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      reveals.forEach(function (el) { el.classList.add('is-in'); });
+    } else if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('is-in'); });
+    }
+  }
+
   var filterWrap = document.querySelector('[data-filters]');
   if (filterWrap) {
     var buttons = filterWrap.querySelectorAll('[data-filter]');
