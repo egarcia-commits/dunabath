@@ -60,11 +60,15 @@ const abs = p => ORIGIN + (String(p).startsWith('/') ? p : '/' + p);
 
 const PAGE = {
   home: { es: '', en: '' },
+  hardware: { es: 'herrajes/', en: 'hardware/' },
   collection: { es: 'coleccion/', en: 'collection/' },
+  design: { es: 'diseno-a-medida/', en: 'custom-design/' },
+  brand: { es: 'tu-marca/', en: 'your-brand/' },
+  duna: { es: 'duna/', en: 'duna/' },
+  contact: { es: 'contacto/', en: 'contact/' },
   system: { es: 'el-sistema/', en: 'the-system/' },
   order: { es: 'como-pedir/', en: 'how-to-order/' },
   pros: { es: 'profesionales/', en: 'professionals/' },
-  contact: { es: 'contacto/', en: 'contact/' },
   legal: { es: 'aviso-legal/', en: 'legal-notice/' },
   privacy: { es: 'privacidad/', en: 'privacy/' }
 };
@@ -165,7 +169,7 @@ function shell(opts) {
   ${extraHead || ''}
   ${jsonLd(lang, jsonld)}
 </head>
-<body>
+<body${pathName === 'home' ? ' class="page-home"' : ''}>
   <a class="skip" href="#contenido">${esc(t('nav.skip', lang))}</a>
   ${PREVIEW ? `<div class="draft-bar" role="note"><strong>${esc(t('draft.label', lang))}</strong><span>${esc(t('draft.text', lang))}</span></div>` : ''}
   ${header(lang, pathName)}
@@ -182,10 +186,11 @@ function shell(opts) {
 function header(lang, pathName) {
   const items = [
     ['home', 'nav.home'],
+    ['hardware', 'nav.hardware'],
     ['collection', 'nav.collection'],
-    ['system', 'nav.system'],
-    ['order', 'nav.order'],
-    ['pros', 'nav.pros'],
+    ['design', 'nav.design'],
+    ['brand', 'nav.brand'],
+    ['duna', 'nav.duna'],
     ['contact', 'nav.contact']
   ];
   const nav = items.map(([name, key]) => {
@@ -198,7 +203,8 @@ function header(lang, pathName) {
   <header class="site-header">
     <div class="header-inner">
       <a class="logo" href="${esc(pageUrl(lang, 'home'))}">
-        <img src="${esc(asset('img/marca/logo-header.webp'))}" alt="${esc(BRAND)}" width="720" height="317">
+        <img class="logo-dark" src="${esc(asset('img/marca/logo-header.webp'))}" alt="${esc(BRAND)}" width="720" height="317">
+        <img class="logo-light" src="${esc(asset('img/marca/logo-light-header.webp'))}" alt="" width="720" height="317">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="${esc(t('nav.menu', lang))}"><span></span></button>
       <nav class="nav" id="nav-principal">${nav}</nav>
@@ -215,7 +221,7 @@ function footer(lang) {
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="logo" href="${esc(pageUrl(lang, 'home'))}">
-          <img src="${esc(asset('img/marca/logo-header.webp'))}" alt="${esc(BRAND)}" width="720" height="317">
+          <img class="logo-dark" src="${esc(asset('img/marca/logo-header.webp'))}" alt="${esc(BRAND)}" width="720" height="317">
         </a>
         <p>${esc(t('footer.tagline', lang))}</p>
       </div>
@@ -229,7 +235,12 @@ function footer(lang) {
       <div class="footer-col">
         <h2>${esc(BRAND)}</h2>
         <ul>
+          <li><a href="${esc(pageUrl(lang, 'hardware'))}">${esc(t('nav.hardware', lang))}</a></li>
           <li><a href="${esc(pageUrl(lang, 'collection'))}">${esc(t('nav.collection', lang))}</a></li>
+          <li><a href="${esc(pageUrl(lang, 'design'))}">${esc(t('nav.design', lang))}</a></li>
+          <li><a href="${esc(pageUrl(lang, 'brand'))}">${esc(t('nav.brand', lang))}</a></li>
+          <li><a href="${esc(pageUrl(lang, 'duna'))}">${esc(t('nav.duna', lang))}</a></li>
+          <li><a href="${esc(pageUrl(lang, 'contact'))}">${esc(t('nav.contact', lang))}</a></li>
           <li><a href="${esc(asset('downloads/DUNA-Bath-Catalogo-Slim.pdf'))}">${esc(t('footer.catalogue', lang))}</a></li>
           <li><a href="${esc(pageUrl(lang, 'legal'))}">${esc(t('footer.legal', lang))}</a></li>
           <li><a href="${esc(pageUrl(lang, 'privacy'))}">${esc(t('footer.privacy', lang))}</a></li>
@@ -243,16 +254,20 @@ function footer(lang) {
   </footer>`;
 }
 
-function picture(srcStem, alt, cls, w, h, lazy) {
+function picture(srcStem, alt, cls, w, h, lazy, opts) {
   const webp = asset(`img/${srcStem}.webp`);
   const jpg = asset(`img/${srcStem}.jpg`);
   const png = asset(`img/${srcStem}.png`);
   const fallback = fs.existsSync(path.join(ROOT, 'public/img', srcStem + '.jpg')) ? jpg
     : fs.existsSync(path.join(ROOT, 'public/img', srcStem + '.png')) ? png
     : webp;
-  const loading = 'eager';
+  // Keep existing catalogue pages eager (avoids empty thumbs). Homepage below-fold passes lazy=true.
+  const loading = lazy === true ? 'lazy' : 'eager';
   const fetchp = lazy === false ? ' fetchpriority="high"' : '';
-  return `<picture>
+  const comment = opts && opts.placeholder
+    ? `<!-- Placeholder image — replace with a real photograph: img/${srcStem}.webp -->\n    `
+    : '';
+  return `${comment}<picture>
       <source type="image/webp" srcset="${esc(webp)}">
       <img class="${cls || ''}" src="${esc(fallback)}" alt="${esc(alt)}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} loading="${loading}"${fetchp} decoding="${lazy === false ? 'sync' : 'async'}">
     </picture>`;
@@ -347,124 +362,180 @@ function quoteForm(lang, preselect) {
 }
 
 /* ---------- pages ---------- */
+function ph(srcStem, alt, cls, w, h, lazy) {
+  return picture(srcStem, alt, cls, w, h, lazy, { placeholder: true });
+}
+
 function homeBody(lang) {
+  const offer = pageUrl(lang, 'collection');
+  const develop = pageUrl(lang, 'brand');
   return `
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="kicker">${esc(t('hero.kicker', lang))}</p>
-        <p class="collection-name">${esc(t('hero.collection', lang))}</p>
-        <h1>${esc(t('hero.title', lang))}<em>${esc(t('hero.italic', lang))}</em></h1>
-        <p class="hero-lead">${esc(t('hero.lead', lang))}</p>
-        <span class="badge">${esc(t('hero.moq', lang))}</span>
-        <p class="hero-note">${esc(t('hero.complete', lang))}</p>
+    <section class="hero-bleed">
+      <div class="hero-bleed-media">
+        ${ph('home/PLACEHOLDER-slim-hero', t('home.heroAlt', lang), '', 1280, 720, false)}
+      </div>
+      <div class="hero-bleed-shade" aria-hidden="true"></div>
+      <div class="hero-bleed-copy">
+        <p class="kicker">${esc(t('home.kicker', lang))}</p>
+        <h1>${esc(t('home.title', lang))}</h1>
+        <p class="hero-lead">${esc(t('home.lead', lang))}</p>
+        <p class="hero-audience">${esc(t('home.audienceLine', lang))}</p>
         <div class="hero-actions">
-          <a class="btn" href="${esc(pageUrl(lang, 'collection'))}">${esc(t('hero.ctaCollection', lang))}</a>
-          <a class="btn btn-ghost" href="${esc(pageUrl(lang, 'contact'))}">${esc(t('hero.ctaQuote', lang))}</a>
-        </div>
-      </div>
-      <div class="hero-media">
-        ${picture('hero/portada', t('hero.heroAlt', lang), '', 1071, 1311, false)}
-      </div>
-    </section>
-
-    <section class="facts" aria-label="${esc(t('facts.kit', lang))}">
-      <div class="facts-inner">
-        <div class="fact">${esc(t('facts.kit', lang))}</div>
-        <div class="fact">${esc(t('facts.moq', lang))}</div>
-        <div class="fact">${esc(t('facts.glass', lang))}</div>
-        <div class="fact">${esc(t('facts.complete', lang))}</div>
-      </div>
-    </section>
-
-    <section class="section" id="sistema">
-      <div class="section-inner">
-        <p class="kicker">${esc(t('system.kicker', lang))}</p>
-        <h2>${esc(t('system.title', lang))}</h2>
-        <p class="section-lead">${esc(t('system.lead', lang))}</p>
-        <div class="system-grid">
-          <div class="system-photos">
-            <figure class="photo-card">
-              ${picture('sistema/kit-embalado', t('system.packedCaption', lang), 'img-packed', 470, 811, true)}
-              <figcaption>${esc(t('system.packedCaption', lang))}</figcaption>
-            </figure>
-            <figure class="photo-card">
-              ${picture('sistema/kit-presentacion', t('system.boxCaption', lang), 'img-box', 647, 216, true)}
-              <figcaption>${esc(t('system.boxCaption', lang))}<span class="note">${esc(t('system.boxNote', lang))}</span></figcaption>
-            </figure>
-          </div>
-          <div class="system-points">
-            <div class="point"><span class="num">01</span><div><h3>${esc(t('system.item1Title', lang))}</h3><p>${esc(t('system.item1Text', lang))}</p></div></div>
-            <div class="point"><span class="num">02</span><div><h3>${esc(t('system.item2Title', lang))}</h3><p>${esc(t('system.item2Text', lang))}</p></div></div>
-            <div class="point"><span class="num">03</span><div><h3>${esc(t('system.item3Title', lang))}</h3><p>${esc(t('system.item3Text', lang))}</p></div></div>
-            <div><a class="btn btn-ghost" href="${esc(pageUrl(lang, 'system'))}">${esc(t('nav.system', lang))}</a></div>
-          </div>
+          <a class="btn btn-light" href="${esc(offer)}">${esc(t('home.ctaOffer', lang))}</a>
+          <a class="btn btn-on-dark" href="${esc(develop)}">${esc(t('home.ctaCollection', lang))}</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="coleccion" style="padding-top:0">
+    <section class="section cap-section" id="capacidades">
       <div class="section-wide">
-        <p class="kicker">${esc(t('collection.kicker', lang))}</p>
-        <h2>${esc(t('collection.title', lang))}</h2>
-        <p class="section-lead">${esc(t('collection.lead', lang))}</p>
-        ${collectionGrid(lang)}
+        <div class="section-head reveal">
+          <p class="kicker">${esc(t('home.capKicker', lang))}</p>
+          <h2>${esc(t('home.capTitle', lang))}</h2>
+          <p class="section-lead">${esc(t('home.capLead', lang))}</p>
+        </div>
+        <div class="mosaic">
+          <a class="mosaic-item reveal" href="${esc(pageUrl(lang, 'collection'))}">
+            ${ph('home/PLACEHOLDER-slim-hero', t('home.capSlimAlt', lang), '', 1280, 720, false)}
+            <span class="mosaic-shade" aria-hidden="true"></span>
+            <span class="mosaic-copy">
+              <h3>${esc(t('home.capSlimTitle', lang))}</h3>
+              <p>${esc(t('home.capSlimText', lang))}</p>
+            </span>
+          </a>
+          <a class="mosaic-item reveal" href="${esc(pageUrl(lang, 'hardware'))}">
+            ${ph('home/PLACEHOLDER-hinge', t('home.capHardwareAlt', lang), '', 1152, 864, false)}
+            <span class="mosaic-shade" aria-hidden="true"></span>
+            <span class="mosaic-copy">
+              <h3>${esc(t('home.capHardwareTitle', lang))}</h3>
+              <p>${esc(t('home.capHardwareText', lang))}</p>
+            </span>
+          </a>
+          <a class="mosaic-item reveal" href="${esc(pageUrl(lang, 'hardware'))}">
+            ${ph('home/PLACEHOLDER-glass-volume', t('home.capGlassAlt', lang), '', 1152, 864, false)}
+            <span class="mosaic-shade" aria-hidden="true"></span>
+            <span class="mosaic-copy">
+              <h3>${esc(t('home.capGlassTitle', lang))}</h3>
+              <p>${esc(t('home.capGlassText', lang))}</p>
+            </span>
+          </a>
+          <a class="mosaic-item reveal" href="${esc(pageUrl(lang, 'collection'))}">
+            ${ph('home/PLACEHOLDER-slim-kit', t('home.capKitAlt', lang), '', 1152, 864, false)}
+            <span class="mosaic-shade" aria-hidden="true"></span>
+            <span class="mosaic-copy">
+              <h3>${esc(t('home.capKitTitle', lang))}</h3>
+              <p>${esc(t('home.capKitText', lang))}</p>
+            </span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="pedido">
+    <section class="section" id="para-quien">
       <div class="section-inner">
-        <p class="kicker">${esc(t('order.kicker', lang))}</p>
-        <h2>${esc(t('order.title', lang))}</h2>
-        <p class="section-lead">${esc(t('order.lead', lang))}</p>
-        <div class="order-photos">
-          <figure class="photo-card">
-            ${picture('sistema/expedicion', t('order.warehouseAlt', lang), '', 1218, 684, true)}
-            <figcaption>${esc(t('order.warehouseCaption', lang))}</figcaption>
-          </figure>
-          <figure class="photo-card">
-            ${picture('sistema/detalle-embalaje', t('order.packingAlt', lang), '', 627, 684, true)}
-            <figcaption>${esc(t('order.packingCaption', lang))}</figcaption>
-          </figure>
+        <div class="section-head reveal">
+          <p class="kicker">${esc(t('home.whoKicker', lang))}</p>
+          <h2>${esc(t('home.whoTitle', lang))}</h2>
+          <p class="section-lead">${esc(t('home.whoLead', lang))}</p>
         </div>
-        <div class="steps">
-          <div class="step"><span class="num">01</span><h3>${esc(t('order.step1Title', lang))}</h3><p>${esc(t('order.step1Text', lang))}</p></div>
-          <div class="step"><span class="num">02</span><h3>${esc(t('order.step2Title', lang))}</h3><p>${esc(t('order.step2Text', lang))}</p></div>
-          <div class="step"><span class="num">03</span><h3>${esc(t('order.step3Title', lang))}</h3><p>${esc(t('order.step3Text', lang))}</p></div>
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <h3>${esc(t('home.whoCentralTitle', lang))}</h3>
+            <p>${esc(t('home.whoCentralText', lang))}</p>
+          </article>
+          <article class="audience-card reveal">
+            <h3>${esc(t('home.whoMfrTitle', lang))}</h3>
+            <p>${esc(t('home.whoMfrText', lang))}</p>
+          </article>
+          <article class="audience-card reveal">
+            <h3>${esc(t('home.whoBuildTitle', lang))}</h3>
+            <p>${esc(t('home.whoBuildText', lang))}</p>
+          </article>
+          <article class="audience-card reveal">
+            <h3>${esc(t('home.whoArchTitle', lang))}</h3>
+            <p>${esc(t('home.whoArchText', lang))}</p>
+          </article>
         </div>
-        <p style="margin-top:2.2rem"><span class="badge">${esc(t('hero.moq', lang))}</span></p>
-        <div class="hero-actions"><a class="btn" href="${esc(pageUrl(lang, 'contact'))}">${esc(t('order.cta', lang))}</a></div>
+        <p class="audience-note reveal">${esc(t('home.whoNote', lang))}</p>
       </div>
     </section>
 
-    <section class="split" id="profesionales">
-      <div class="split-copy">
-        <p class="kicker">${esc(t('pros.kicker', lang))}</p>
-        <h2>${esc(t('pros.title', lang))}</h2>
-        <p class="section-lead">${esc(t('pros.lead', lang))}</p>
-        <div class="pros-actions">
-          <a class="btn btn-light" href="${esc(asset('downloads/DUNA-Bath-Catalogo-Slim.pdf'))}">${esc(t('pros.download', lang))}</a>
-          <a class="btn btn-on-dark" href="${esc(pageUrl(lang, 'contact'))}">${esc(t('pros.sheetCta', lang))}</a>
+    <section class="section brand-section" id="tu-marca">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="kicker">${esc(t('home.brandKicker', lang))}</p>
+          <h2>${esc(t('home.brandTitle', lang))}</h2>
+          <p class="section-lead">${esc(t('home.brandLead', lang))}</p>
         </div>
-        <p class="pros-note">${esc(t('pros.sheetTitle', lang))}. ${esc(t('pros.sheetText', lang))}</p>
-        ${PREVIEW ? `<p class="pros-note">${esc(t('pros.note', lang))}</p>` : ''}
-      </div>
-      <div class="split-media">
-        ${picture('hero/pedido', t('hero.heroAlt', lang), '', 889, 1311, true)}
+        <div class="brand-split">
+          <article class="reveal">
+            <h3>${esc(t('home.brandCustomTitle', lang))}</h3>
+            <p>${esc(t('home.brandCustomText', lang))}</p>
+            <a class="text-link" href="${esc(pageUrl(lang, 'design'))}">${esc(t('nav.design', lang))}</a>
+          </article>
+          <article class="reveal">
+            <h3>${esc(t('home.brandOwnTitle', lang))}</h3>
+            <p>${esc(t('home.brandOwnText', lang))}</p>
+            <a class="text-link" href="${esc(pageUrl(lang, 'brand'))}">${esc(t('nav.brand', lang))}</a>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="form-section" id="contacto">
+    <section class="section" id="como-trabajamos">
       <div class="section-wide">
-        <div class="form-grid">
-          <div>
-            <p class="kicker">${esc(t('contact.kicker', lang))}</p>
-            <h2>${esc(t('contact.title', lang))}</h2>
-            <p class="section-lead">${esc(t('contact.lead', lang))} <a class="email-inline" href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a> ${esc(t('contact.emailNote', lang))}.</p>
-          </div>
-          ${quoteForm(lang)}
+        <div class="section-head reveal">
+          <p class="kicker">${esc(t('home.processKicker', lang))}</p>
+          <h2>${esc(t('home.processTitle', lang))}</h2>
+          <p class="section-lead">${esc(t('home.processLead', lang))}</p>
+        </div>
+        <ol class="steps-6">
+          <li class="reveal"><span class="num">01</span><h3>${esc(t('home.step1Title', lang))}</h3><p>${esc(t('home.step1Text', lang))}</p></li>
+          <li class="reveal"><span class="num">02</span><h3>${esc(t('home.step2Title', lang))}</h3><p>${esc(t('home.step2Text', lang))}</p></li>
+          <li class="reveal"><span class="num">03</span><h3>${esc(t('home.step3Title', lang))}</h3><p>${esc(t('home.step3Text', lang))}</p></li>
+          <li class="reveal"><span class="num">04</span><h3>${esc(t('home.step4Title', lang))}</h3><p>${esc(t('home.step4Text', lang))}</p></li>
+          <li class="reveal"><span class="num">05</span><h3>${esc(t('home.step5Title', lang))}</h3><p>${esc(t('home.step5Text', lang))}</p></li>
+          <li class="reveal"><span class="num">06</span><h3>${esc(t('home.step6Title', lang))}</h3><p>${esc(t('home.step6Text', lang))}</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section log-section" id="logistica">
+      <div class="section-inner reveal">
+        <p class="kicker">${esc(t('home.logKicker', lang))}</p>
+        <h2>${esc(t('home.logTitle', lang))}</h2>
+        <p class="section-lead">${esc(t('home.logText', lang))}</p>
+      </div>
+    </section>
+
+    <section class="band-navy" id="proyecto">
+      <div class="section-inner">
+        <p class="kicker reveal">${esc(t('home.moqKicker', lang))}</p>
+        <h2 class="reveal">${esc(t('home.moqTitle', lang))}</h2>
+        <p class="band-lead reveal">${esc(t('home.moqText', lang))}</p>
+        <h2 class="cta-title reveal">${esc(t('home.ctaTitle', lang))}</h2>
+        <p class="band-lead reveal">${esc(t('home.ctaLead', lang))} <a class="email-inline on-dark" href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-light" href="${esc(pageUrl(lang, 'contact'))}">${esc(t('nav.project', lang))}</a>
         </div>
       </div>
     </section>`;
+}
+
+function stubPage(lang, key) {
+  return `<div class="page-hero section-inner stub-page">
+      <p class="kicker">${esc(t(key + '.kicker', lang))}</p>
+      <h1>${esc(t(key + '.title', lang))}</h1>
+      <p class="section-lead">${esc(t(key + '.lead', lang))}</p>
+      <div class="legal-body">
+        <p>${esc(t(key + '.p1', lang))}</p>
+        <p>${esc(t(key + '.p2', lang))}</p>
+      </div>
+      <div class="hero-actions" style="margin-top:2.4rem">
+        <a class="btn" href="${esc(pageUrl(lang, 'contact'))}">${esc(t('nav.project', lang))}</a>
+        <a class="btn btn-ghost" href="${esc(pageUrl(lang, 'home'))}">${esc(t('nav.home', lang))}</a>
+      </div>
+    </div>`;
 }
 
 function collectionPage(lang) {
@@ -706,7 +777,11 @@ function build() {
 
   for (const lang of LANGS) {
     render(lang, 'home', homeBody(lang), 'meta.homeTitle', 'meta.homeDescription');
+    render(lang, 'hardware', stubPage(lang, 'hardwarePage'), 'meta.hardwareTitle', 'meta.hardwareDescription');
     render(lang, 'collection', collectionPage(lang), 'meta.collectionTitle', 'meta.collectionDescription');
+    render(lang, 'design', stubPage(lang, 'designPage'), 'meta.designTitle', 'meta.designDescription');
+    render(lang, 'brand', stubPage(lang, 'brandPage'), 'meta.brandTitle', 'meta.brandDescription');
+    render(lang, 'duna', stubPage(lang, 'dunaPage'), 'meta.dunaTitle', 'meta.dunaDescription');
     render(lang, 'system', systemPage(lang), 'meta.systemTitle', 'meta.systemDescription');
     render(lang, 'order', orderPage(lang), 'meta.orderTitle', 'meta.orderDescription');
     render(lang, 'pros', prosPage(lang), 'meta.prosTitle', 'meta.prosDescription');

@@ -8,7 +8,24 @@ Este repositorio es independiente de DUNADRON y de `egarcia-commits.github.io`. 
 
 ## Qué es
 
-DUNA Bath, marca de WSO Operations S.L., vende kits de herrajes para fabricar mamparas de baño. El vidrio no va en la caja: se pide por separado o a un cristalero local. Colección Slim: 25 selecciones. Pedido mínimo: 50 kits por modelo.
+DUNA Bath, marca de WSO Operations S.L., es un socio de diseño y desarrollo de producto para el sector de la mampara: herrajes, sistemas Slim, vidrio, proyectos a medida y colecciones con la marca del cliente, con suministro y logística acordables en España. El público principal son compradores en volumen (centrales de compras, fabricantes, constructoras, arquitectos y diseñadores).
+
+La colección Slim sigue disponible: 25 selecciones, kits de herrajes sin vidrio, pedido mínimo de 50 kits por modelo. El vidrio se puede pedir por separado o a un cristalero local.
+
+## Imágenes provisionales de la portada
+
+Las fotografías reales se irán sustituyendo. Mientras tanto, la portada usa imágenes provisionales generadas (fotorealistas), sin etiqueta visible de IA en la página. Cada una lleva un comentario HTML `Placeholder image — replace with a real photograph` junto al `<picture>`.
+
+| Archivo | Uso |
+|---|---|
+| `public/img/home/PLACEHOLDER-slim-hero.webp` | Hero a sangre y tesela «Sistemas Slim» |
+| `public/img/home/PLACEHOLDER-hinge.webp` | Tesela «Herrajes y bisagras» |
+| `public/img/home/PLACEHOLDER-glass-volume.webp` | Tesela «Vidrio en volumen» |
+| `public/img/home/PLACEHOLDER-slim-kit.webp` | Tesela «Sets listos para distribuir» |
+
+Método: tool GenerateImage, con fotos del catálogo Slim y del kit real (`public/img/hero/portada.jpg`, `seleccion-11.jpg`, `kit-embalado.jpg`, `kit-presentacion.jpg`) como referencia en hero, bisagra y kit. El vidrio en volumen no tenía foto de racks o contenedor; se generó de nuevo. También hay fotos reales de embalaje y expedición en `public/img/sistema/` (y en Drive, carpeta 05_Fotos_Video) para cuando se quieran sustituir.
+
+Hay copia JPG de cada placeholder junto al WebP.
 
 ## Cómo se genera
 

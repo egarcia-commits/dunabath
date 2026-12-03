@@ -1,12 +1,12 @@
 {
   "meta": {
     "homeTitle": {
-      "es": "DUNA Bath — Kits de mamparas. Vidrio a medida.",
-      "en": "DUNA Bath — Shower enclosure kits. Made-to-measure glass."
+      "es": "DUNA Bath — Diseño, desarrollo y suministro de sistemas de mampara",
+      "en": "DUNA Bath — Design, development and supply of shower-enclosure systems"
     },
     "homeDescription": {
-      "es": "Kits de herrajes para fabricar mamparas de baño, sin vidrio. Colección Slim: 25 selecciones. Pedido mínimo de 50 kits por modelo. El vidrio se pide por separado o a tu cristalero.",
-      "en": "Hardware kits for building shower enclosures, without glass. Slim collection: 25 selections. Minimum order of 50 kits per model. Order the glass from us separately or from your glazier."
+      "es": "Diseño, desarrollo y suministro de sistemas y herrajes para mamparas, a escala, para compradores en volumen: centrales de compras, fabricantes, constructoras, arquitectos y diseñadores.",
+      "en": "Design, development and supply of shower-enclosure systems and hardware, at scale, for volume buyers: purchasing groups, manufacturers, construction firms, architects and designers."
     },
     "collectionTitle": {
       "es": "Colección Slim — 25 selecciones | DUNA Bath",
@@ -79,6 +79,38 @@
     "ogLocale": {
       "es": "es_ES",
       "en": "en_GB"
+    },
+    "hardwareTitle": {
+      "es": "Herrajes y componentes | DUNA Bath",
+      "en": "Hardware and components | DUNA Bath"
+    },
+    "hardwareDescription": {
+      "es": "Herrajes, bisagras, perfiles, manetas y juntas para mamparas, y desarrollo de piezas especiales. Consulta para profesionales que compran en volumen.",
+      "en": "Hardware, hinges, profiles, handles and seals for shower enclosures, and development of special parts. For professionals who buy at volume."
+    },
+    "designTitle": {
+      "es": "Diseño a medida | DUNA Bath",
+      "en": "Custom design | DUNA Bath"
+    },
+    "designDescription": {
+      "es": "Desarrollo a medida de una pieza, un sistema o una mampara completa a partir de una necesidad, un plano o un boceto.",
+      "en": "Custom development of a part, a system or a complete enclosure from a need, a drawing or a sketch."
+    },
+    "brandTitle": {
+      "es": "Tu marca | DUNA Bath",
+      "en": "Your brand | DUNA Bath"
+    },
+    "brandDescription": {
+      "es": "Ayudamos a centrales de compras, distribuidores y marcas a crear o ampliar una colección de mamparas con su propia identidad.",
+      "en": "We help purchasing groups, distributors and brands create or expand a shower-enclosure collection under their own identity."
+    },
+    "dunaTitle": {
+      "es": "Duna | DUNA Bath",
+      "en": "Duna | DUNA Bath"
+    },
+    "dunaDescription": {
+      "es": "DUNA Bath, marca de WSO Operations S.L.: diseño, desarrollo y coordinación de suministro de sistemas de mampara, con proveedores especializados y servicio en España.",
+      "en": "DUNA Bath, a brand of WSO Operations S.L.: design, development and coordinated supply of shower-enclosure systems, with specialised suppliers and service in Spain."
     }
   },
   "draft": {
@@ -97,8 +129,8 @@
       "en": "Home"
     },
     "collection": {
-      "es": "Colección",
-      "en": "Collection"
+      "es": "Sistemas Slim",
+      "en": "Slim systems"
     },
     "system": {
       "es": "El sistema",
@@ -135,6 +167,26 @@
     "langSwitch": {
       "es": "English",
       "en": "Español"
+    },
+    "hardware": {
+      "es": "Herrajes y componentes",
+      "en": "Hardware"
+    },
+    "design": {
+      "es": "Diseño a medida",
+      "en": "Custom design"
+    },
+    "brand": {
+      "es": "Tu marca",
+      "en": "Your brand"
+    },
+    "duna": {
+      "es": "Duna",
+      "en": "Duna"
+    },
+    "project": {
+      "es": "Hablemos de tu proyecto",
+      "en": "Let’s talk about your project"
     }
   },
   "hero": {
@@ -507,8 +559,8 @@
   },
   "footer": {
     "tagline": {
-      "es": "Kits de mamparas. Vidrio a medida.",
-      "en": "Shower enclosure kits. Made-to-measure glass."
+      "es": "Diseño, desarrollo y suministro de sistemas y herrajes para mamparas.",
+      "en": "Design, development and supply of shower-enclosure systems and hardware."
     },
     "legal": {
       "es": "Aviso legal",
@@ -599,6 +651,352 @@
     "home": {
       "es": "Ir al inicio",
       "en": "Go to the home page"
+    }
+  },
+  "home": {
+    "kicker": {
+      "es": "Compradores en volumen",
+      "en": "Volume buyers"
+    },
+    "title": {
+      "es": "Diseño, desarrollo y suministro de sistemas de mampara.",
+      "en": "Design, development and supply of shower-enclosure systems."
+    },
+    "lead": {
+      "es": "Trabajamos con profesionales que compran a escala: diseñamos, desarrollamos y organizamos el suministro de herrajes y sistemas de mampara.",
+      "en": "We work with professionals who buy at scale: we design, develop and organise the supply of shower-enclosure hardware and systems."
+    },
+    "audienceLine": {
+      "es": "Centrales de compras, fabricantes de mamparas, constructoras, arquitectos y diseñadores.",
+      "en": "Purchasing groups, shower-enclosure manufacturers, construction firms, architects and designers."
+    },
+    "ctaOffer": {
+      "es": "Ver la oferta",
+      "en": "See the offer"
+    },
+    "ctaCollection": {
+      "es": "Desarrollar una colección",
+      "en": "Develop a collection"
+    },
+    "heroAlt": {
+      "es": "Mampara Slim de vidrio y perfil fino en un baño contemporáneo. Imagen provisional, se sustituirá por una fotografía real.",
+      "en": "A Slim shower enclosure in glass with a slender profile, in a contemporary bathroom. Provisional image, to be replaced with a real photograph."
+    },
+    "capKicker": {
+      "es": "Capacidades",
+      "en": "Capabilities"
+    },
+    "capTitle": {
+      "es": "Lo que podemos poner en marcha.",
+      "en": "What we can put in place."
+    },
+    "capLead": {
+      "es": "Cuatro vías de trabajo, pensadas para quien incorpora producto a su canal o a su obra.",
+      "en": "Four ways of working, intended for those who bring product into their channel or their projects."
+    },
+    "capSlimTitle": {
+      "es": "Sistemas Slim",
+      "en": "Slim systems"
+    },
+    "capSlimText": {
+      "es": "Kits de herrajes para incorporar a la oferta profesional, también con el vidrio del cliente.",
+      "en": "Hardware kits to add to a professional offer, including with the client’s own glass."
+    },
+    "capSlimAlt": {
+      "es": "Mampara Slim instalada en un baño de líneas contemporáneas. Imagen provisional.",
+      "en": "A Slim shower enclosure in a contemporary bathroom. Provisional image."
+    },
+    "capHardwareTitle": {
+      "es": "Herrajes y bisagras",
+      "en": "Hardware and hinges"
+    },
+    "capHardwareText": {
+      "es": "Componentes y piezas, y la posibilidad de desarrollar una solución distinta cuando el proyecto lo pide.",
+      "en": "Components and parts, and the option to develop a different solution when the project requires it."
+    },
+    "capHardwareAlt": {
+      "es": "Detalle de una bisagra contemporánea sobre vidrio templado. Imagen provisional.",
+      "en": "Close-up of a contemporary hinge on tempered glass. Provisional image."
+    },
+    "capGlassTitle": {
+      "es": "Vidrio en volumen",
+      "en": "Glass in volume"
+    },
+    "capGlassText": {
+      "es": "Suministro de vidrio templado y mecanizado, por especificación y alcance acordados en cada encargo.",
+      "en": "Supply of tempered and machined glass, to the specification and scope agreed for each order."
+    },
+    "capGlassAlt": {
+      "es": "Racks y cajas de vidrio templado junto a un contenedor, listos para expedición. Imagen provisional.",
+      "en": "Racks and crates of tempered glass beside a shipping container, ready for dispatch. Provisional image."
+    },
+    "capKitTitle": {
+      "es": "Sets listos para distribuir",
+      "en": "Sets ready to distribute"
+    },
+    "capKitText": {
+      "es": "Kits organizados para el canal profesional: un conjunto de herrajes preparado para su suministro.",
+      "en": "Organised kits for the professional channel: a hardware set prepared for supply."
+    },
+    "capKitAlt": {
+      "es": "Caja abierta de un kit Slim con perfiles y herrajes organizados. Imagen provisional.",
+      "en": "An open Slim kit box with organised profiles and hardware. Provisional image."
+    },
+    "whoKicker": {
+      "es": "Para quién",
+      "en": "Who it is for"
+    },
+    "whoTitle": {
+      "es": "Hecho para quien compra en volumen.",
+      "en": "Built for those who buy at volume."
+    },
+    "whoLead": {
+      "es": "La web y la oferta están pensadas para compradores profesionales de alto volumen, no para la venta al detalle.",
+      "en": "The site and the offer are intended for high-volume professional buyers, not for retail."
+    },
+    "whoCentralTitle": {
+      "es": "Centrales de compras",
+      "en": "Purchasing groups"
+    },
+    "whoCentralText": {
+      "es": "Crear o ampliar una colección coherente para su red, con la identidad del grupo si se acuerda, y un suministro organizado.",
+      "en": "Create or expand a coherent collection for your network, under the group’s identity if agreed, with organised supply."
+    },
+    "whoMfrTitle": {
+      "es": "Fabricantes de mamparas",
+      "en": "Shower-enclosure manufacturers"
+    },
+    "whoMfrText": {
+      "es": "Incorporar sistemas y herrajes a su oferta, o desarrollar una solución a medida, sin partir de cero en cada pieza.",
+      "en": "Add systems and hardware to your offer, or develop a made-to-measure solution, without starting every part from scratch."
+    },
+    "whoBuildTitle": {
+      "es": "Constructoras",
+      "en": "Construction firms"
+    },
+    "whoBuildText": {
+      "es": "Suministro de sistemas y componentes para obra, con el alcance y las condiciones que se definan en cada encargo.",
+      "en": "Supply of systems and components for construction projects, with the scope and terms defined for each order."
+    },
+    "whoArchTitle": {
+      "es": "Arquitectos y diseñadores",
+      "en": "Architects and designers"
+    },
+    "whoArchText": {
+      "es": "Partir de una necesidad, un plano o un boceto para desarrollar una pieza, un sistema o una mampara.",
+      "en": "Start from a need, a drawing or a sketch to develop a part, a system or an enclosure."
+    },
+    "whoNote": {
+      "es": "Los instaladores pueden consultar; no son el canal principal, porque el volumen de compra suele ser menor.",
+      "en": "Installers are welcome to enquire; they are not the primary channel, because order volumes are usually smaller."
+    },
+    "brandKicker": {
+      "es": "Desarrollo",
+      "en": "Development"
+    },
+    "brandTitle": {
+      "es": "Diseño a medida. Tu marca.",
+      "en": "Custom design. Your brand."
+    },
+    "brandLead": {
+      "es": "Ayudamos a nuestros clientes a convertir ideas en productos y colecciones propias, combinando diseño, conocimiento de los componentes, producción con proveedores especializados y capacidad de almacenamiento y distribución en España.",
+      "en": "We help our clients turn ideas into products and collections of their own, combining design, knowledge of the components, production with specialised suppliers, and storage and distribution capability in Spain."
+    },
+    "brandCustomTitle": {
+      "es": "Diseño a medida",
+      "en": "Custom design"
+    },
+    "brandCustomText": {
+      "es": "El alcance puede ir desde una bisagra especial hasta un sistema completo. Se estudia la viabilidad, se propone una solución y, cuando procede, se valida con una muestra.",
+      "en": "The scope can run from a special hinge to a complete system. Feasibility is studied, a solution is proposed and, where appropriate, validated with a sample."
+    },
+    "brandOwnTitle": {
+      "es": "Tu marca",
+      "en": "Your brand"
+    },
+    "brandOwnText": {
+      "es": "Una colección con la marca del cliente, una personalización de sistemas existentes, o un desarrollo nuevo. El trabajo de identidad, embalajes o exclusividad se delimita en cada proyecto.",
+      "en": "A collection under the client’s brand, a customisation of existing systems, or a new development. Identity work, packaging or exclusivity is defined on each project."
+    },
+    "processKicker": {
+      "es": "Cómo trabajamos",
+      "en": "How we work"
+    },
+    "processTitle": {
+      "es": "De la necesidad al suministro.",
+      "en": "From the need to supply."
+    },
+    "processLead": {
+      "es": "Duna desarrolla y coordina el proyecto. La fabricación se realiza con proveedores especializados; lo explicamos con transparencia.",
+      "en": "Duna develops and coordinates the project. Manufacturing is carried out with specialised suppliers; we explain this transparently."
+    },
+    "step1Title": {
+      "es": "Entender la necesidad",
+      "en": "Understand the need"
+    },
+    "step1Text": {
+      "es": "Partimos de una idea, un plano, una muestra o un encargo concreto.",
+      "en": "We start from an idea, a drawing, a sample or a specific brief."
+    },
+    "step2Title": {
+      "es": "Desarrollar la propuesta",
+      "en": "Develop the proposal"
+    },
+    "step2Text": {
+      "es": "Estudiamos la viabilidad y preparamos una solución técnica y comercial.",
+      "en": "We study feasibility and prepare a technical and commercial solution."
+    },
+    "step3Title": {
+      "es": "Definir el proyecto",
+      "en": "Define the project"
+    },
+    "step3Text": {
+      "es": "Planos, presupuesto, responsabilidades y plazos, acordados antes de producir.",
+      "en": "Drawings, budget, responsibilities and lead times, agreed before production."
+    },
+    "step4Title": {
+      "es": "Validar",
+      "en": "Validate"
+    },
+    "step4Text": {
+      "es": "Cuando el alcance lo requiere, se valida con una muestra o un prototipo.",
+      "en": "Where the scope requires it, we validate with a sample or a prototype."
+    },
+    "step5Title": {
+      "es": "Organizar la producción",
+      "en": "Organise production"
+    },
+    "step5Text": {
+      "es": "Coordinamos la fabricación con proveedores especializados.",
+      "en": "We coordinate manufacturing with specialised suppliers."
+    },
+    "step6Title": {
+      "es": "Suministro y continuidad",
+      "en": "Supply and continuity"
+    },
+    "step6Text": {
+      "es": "Organizamos el suministro y, si se acuerda, la continuidad del servicio.",
+      "en": "We organise supply and, if agreed, continuity of service."
+    },
+    "logKicker": {
+      "es": "España",
+      "en": "Spain"
+    },
+    "logTitle": {
+      "es": "Suministro y logística en España.",
+      "en": "Supply and logistics in Spain."
+    },
+    "logText": {
+      "es": "Podemos acordar almacenamiento y distribución en España como parte del servicio de cada cliente o proyecto. Hay dos formas de suministro: un pedido desarrollado o fabricado a medida, y el suministro desde existencias en España cuando estas estén disponibles. Esta capacidad no equivale a almacenes propios, a stock permanente de toda la gama ni a plazos de entrega en 24 o 48 horas.",
+      "en": "Storage and distribution in Spain can be agreed as part of the service for each client or project. There are two ways to supply: an order that is developed or made to measure, and supply from stock in Spain when it is available. This capability does not mean owned warehouses, permanent stock of the full range, or 24- or 48-hour delivery."
+    },
+    "moqKicker": {
+      "es": "Volumen",
+      "en": "Volume"
+    },
+    "moqTitle": {
+      "es": "Pedidos pensados para el canal profesional.",
+      "en": "Orders designed for the professional channel."
+    },
+    "moqText": {
+      "es": "En la colección Slim, el pedido mínimo es de 50 kits por modelo. Otros desarrollos, el vidrio y las colecciones a medida se definen según el alcance de cada proyecto.",
+      "en": "In the Slim collection, the minimum order is 50 kits per model. Other developments, glass and made-to-measure collections are defined according to the scope of each project."
+    },
+    "ctaTitle": {
+      "es": "Hablemos de tu proyecto.",
+      "en": "Let’s talk about your project."
+    },
+    "ctaLead": {
+      "es": "Cuéntanos qué necesitas comprar, desarrollar o lanzar. El correo de este borrador es provisional.",
+      "en": "Tell us what you need to buy, develop or launch. The email address on this draft is provisional."
+    }
+  },
+  "hardwarePage": {
+    "kicker": {
+      "es": "Componentes",
+      "en": "Components"
+    },
+    "title": {
+      "es": "Herrajes y componentes.",
+      "en": "Hardware and components."
+    },
+    "lead": {
+      "es": "La especialidad de Duna son los herrajes para mamparas: bisagras, manetas, perfiles, juntas y piezas de apertura o fijación.",
+      "en": "Duna’s speciality is shower-enclosure hardware: hinges, handles, profiles, seals and opening or fixing parts."
+    },
+    "p1": {
+      "es": "Un profesional puede consultar un componente de catálogo o plantear una pieza distinta: una bisagra con otra geometría o fijación, una maneta exclusiva o una adaptación de perfil. Cada desarrollo se estudia en viabilidad técnica y económica.",
+      "en": "A professional can enquire about a catalogue component or propose a different part: a hinge with another geometry or fixing, an exclusive handle, or a profile adaptation. Each development is studied for technical and economic feasibility."
+    },
+    "p2": {
+      "es": "El vidrio templado y mecanizado se ofrece como suministro complementario, por especificación y alcance acordados; no es una compra obligatoria para quien trabaja con kits y ya transforma su propio vidrio. Las fichas de referencia se irán publicando cuando estén validadas; hasta entonces, la vía es una consulta.",
+      "en": "Tempered and machined glass is offered as a complementary supply, to an agreed specification and scope; it is not a required purchase for those who work with kits and already process their own glass. Reference sheets will be published once they have been validated; until then, the way in is an enquiry."
+    }
+  },
+  "designPage": {
+    "kicker": {
+      "es": "Proyectos",
+      "en": "Projects"
+    },
+    "title": {
+      "es": "Diseño a medida.",
+      "en": "Custom design."
+    },
+    "lead": {
+      "es": "Se puede partir de una necesidad, un boceto, un plano o una muestra. El alcance cubre una pieza, la transformación de un sistema o el desarrollo de una mampara completa.",
+      "en": "Work can start from a need, a sketch, a drawing or a sample. The scope covers a single part, the adaptation of a system, or the development of a complete enclosure."
+    },
+    "p1": {
+      "es": "El recorrido es el mismo que en el resto de la oferta: entender la necesidad, proponer, definir el proyecto, validar cuando proceda, organizar la producción con proveedores especializados y suministrar. Los nuevos diseños están sujetos a viabilidad.",
+      "en": "The path is the same as for the rest of the offer: understand the need, propose, define the project, validate where appropriate, organise production with specialised suppliers, and supply. New designs are subject to feasibility."
+    },
+    "p2": {
+      "es": "Esta página se irá completando con ejemplos reales cuando haya material autorizado. No presentamos visualizaciones de catálogo de proveedores como diseños originales de Duna.",
+      "en": "This page will be completed with real examples when authorised material is available. We do not present suppliers’ catalogue visuals as original Duna designs."
+    }
+  },
+  "brandPage": {
+    "kicker": {
+      "es": "Colecciones",
+      "en": "Collections"
+    },
+    "title": {
+      "es": "Tu marca.",
+      "en": "Your brand."
+    },
+    "lead": {
+      "es": "Ayudamos a centrales de compras, distribuidores y marcas de baño a crear o ampliar una colección de mamparas con su propia identidad.",
+      "en": "We help purchasing groups, distributors and bathroom brands create or expand a shower-enclosure collection under their own identity."
+    },
+    "p1": {
+      "es": "Tres alcances posibles, que se acuerdan en cada proyecto: una colección con la marca del cliente a partir de sistemas disponibles; una colección personalizada, con adaptaciones técnicas y estéticas; o el desarrollo de un producto nuevo, de una pieza a un sistema completo.",
+      "en": "Three possible scopes, agreed on each project: a collection under the client’s brand based on available systems; a customised collection, with technical and aesthetic adaptations; or the development of a new product, from a single part to a complete system."
+    },
+    "p2": {
+      "es": "El trabajo de nombre, identidad, embalajes, fichas o materiales de venta, y cualquier exclusividad de diseño o utillaje, se delimita expresamente. La marca del cliente puede aparecer en el producto; Duna identifica al socio que lo desarrolla y suministra.",
+      "en": "Work on a name, identity, packaging, sheets or sales materials, and any exclusivity of design or tooling, is defined expressly. The client’s brand may appear on the product; Duna identifies the partner that develops and supplies it."
+    }
+  },
+  "dunaPage": {
+    "kicker": {
+      "es": "La empresa",
+      "en": "The company"
+    },
+    "title": {
+      "es": "Duna.",
+      "en": "Duna."
+    },
+    "lead": {
+      "es": "DUNA Bath es una marca de WSO Operations S.L. Queremos ser un socio de diseño y desarrollo de producto para el sector de la mampara de baño.",
+      "en": "DUNA Bath is a brand of WSO Operations S.L. We aim to be a design and product-development partner for the shower-enclosure sector."
+    },
+    "p1": {
+      "es": "El punto de partida es la experiencia en herrajes y piezas metálicas a medida, el suministro de perfiles, accesorios, manetas, juntas y vidrio, y la capacidad de coordinar mamparas y sistemas completos. Los herrajes siguen siendo la especialidad principal.",
+      "en": "The starting point is experience in made-to-measure hardware and metal parts, the supply of profiles, accessories, handles, seals and glass, and the ability to coordinate complete enclosures and systems. Hardware remains the main speciality."
+    },
+    "p2": {
+      "es": "Desarrollamos y coordinamos; fabricamos con proveedores especializados, y lo explicamos con claridad. El almacenamiento y la distribución en España se pueden acordar como servicio, sin equivocarlo con un stock permanente de toda la gama.",
+      "en": "We develop and coordinate; we manufacture with specialised suppliers, and we explain this clearly. Storage and distribution in Spain can be agreed as a service, and should not be taken to mean permanent stock of the full range."
     }
   }
 }
